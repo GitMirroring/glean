@@ -51,14 +51,14 @@
 ;;;;; For sheer testing
 ;;; This will only work if the Git Discipline is installed in the library.
 ;;; It is here for interactive testing of upgrade-map output.
-(define test-set
-  ;; extract git from store
-  ((@ (glean library library-store) fetch-set-from-lexp)
-   ((@ (glean library lexp) lexp) git)
-   ((@ (glean library library-store) catalogue-hash)
-    (@ (glean config) %current-catalogue%))))
-(define test-dag "geixkimhdpfpmqiueqtbisq5ddwokt6gaqalq6g333lqsxsnjz7q")
-(define test-upgrade-map (derive-upgrade-map test-set test-dag))
+;; (define test-set
+;;   ;; extract git from store
+;;   ((@ (glean library library-store) fetch-set-from-lexp)
+;;    ((@ (glean library lexp) lexp) git)
+;;    ((@ (glean library library-store) catalogue-hash)
+;;     (@ (glean config) %current-catalogue%))))
+;; (define test-dag "geixkimhdpfpmqiueqtbisq5ddwokt6gaqalq6g333lqsxsnjz7q")
+;; (define test-upgrade-map (derive-upgrade-map test-set test-dag))
 
 
 ;;;; Tests
