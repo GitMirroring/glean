@@ -18,7 +18,7 @@
 
 (define-module (gnu packages glean)
   #:use-module ((guix licenses)
-                #:select (gpl3+))
+                #:select (agpl3+))
   #:use-module (gnu packages)
   #:use-module (gnu packages gnupg)
   #:use-module (gnu packages guile)
@@ -56,6 +56,6 @@
     (description
      "Glean is a...")
     (home-page "http://glean.eu")
-    (license gpl3+)))
+    (license agpl3+)))
 
 ;;; glean.scm ends here

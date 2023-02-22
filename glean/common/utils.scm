@@ -357,7 +357,7 @@ the symbols (in increasing order of importance) 'all, 'inform, 'insist,
           "~a ~a
 Copyright (C) 2014 Alex Sassmannshausen.
 ~a comes with ABSOLUTELY NO WARRANTY.
-License: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>.
+License: GNU Affero GPL version 3 or later <http://gnu.org/licenses/agpl.html>.
 This is Free Software: you are free to change and redistribute it under the
 terms of the above license.
 
