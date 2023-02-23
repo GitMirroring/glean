@@ -47,6 +47,7 @@
   #:use-module (rnrs hashtables)
   #:use-module (srfi srfi-1)
   #:use-module (srfi srfi-9)
+  #:use-module (srfi srfi-43)
   #:export (
             <scorecard>
             make-scorecard

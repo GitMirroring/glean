@@ -60,7 +60,8 @@
       (('state ('token 6546)
                ('lounge "lng")
                ('library "lib")
-               ('format 'records))))))
+               ('format 'records))
+       #t))))
 
 ;;;;; Tests for: state-unserialize
 

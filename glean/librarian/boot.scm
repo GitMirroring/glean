@@ -122,7 +122,7 @@ versions of the same discipline)."))
   (let ((opts (getopt-long args *option-grammar*)))
     (define (get-opt what) (option-ref opts what #f))
     (cond ((get-opt 'version)
-           (emit-version %glean-package-name %glean-version%))
+           (emit-version %glean-package-name% %glean-version%))
           ((or (get-opt 'usage) (get-opt 'help))
            (help))
           (else

@@ -235,7 +235,7 @@ user.  Then provide suggested next steps."
            (match (result rsp)
              ((#t "irrelevant")
               ; nothing to do
-              )
+              #f)
              ((#t solution)
               (guide `("Correct! The answer is indeed '~a'.\n\n" ,solution)))
              ((#f solution)

@@ -158,7 +158,7 @@ in RQ after evaluating it against the answer provided in RQ, or raise
   (define (fetch-solution problem)
     (match (problem-s problem)
       ((? s? solution) (s-text solution))
-      (((? s? solutions) ...) (s-text solution))
+      (((? s? solution) ...) (s-text solution))
       (#f "irrelevant")))
 
   (match rq
