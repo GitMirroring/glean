@@ -163,39 +163,39 @@ CAT-DIR:  string pointing to the directory in which catalogues are to be
   (match id
     ('catalogue-detailer
      (match context ((cat-id . cat-dir)
-                     (leave (_ "Catalogue '~a' could not be found in ~a.~%")
+                     (leave (G_ "Catalogue '~a' could not be found in ~a.~%")
                             cat-id cat-dir))))
     ('catalogue-installer
-     (leave (_ "A problem occured creating the new catalogue.\n")))
+     (leave (G_ "A problem occured creating the new catalogue.\n")))
     ('catalogue-lister
      (match context
-       ((cat-dir . #f) (leave (_ "No catalogues found at ~a.~%") cat-dir))))
+       ((cat-dir . #f) (leave (G_ "No catalogues found at ~a.~%") cat-dir))))
     ('current-catalogue-setter
-     (leave (_ "A problem occured switching to the catalogue.\n")))
+     (leave (G_ "A problem occured switching to the catalogue.\n")))
     ('current-catalogue-namer
-     (leave (_ "Unable to establish current catalogue's name.\n")))
+     (leave (G_ "Unable to establish current catalogue's name.\n")))
     ('discipline-installer
      (match context
        (('duplicate . target)
-        (leave (_ "A discipline with the unique name~%\t'~a'
+        (leave (G_ "A discipline with the unique name~%\t'~a'
 already exists in the store.~%
 Instead of installing the discipline again, you can simply re-activate it.
 Alternatively, if you know what you are doing, delete the discipline from the
 store and try again.~%")
                target))
        (_
-        (leave (_ "We encountered a problem installing the discipline.~%")))))
+        (leave (G_ "We encountered a problem installing the discipline.~%")))))
     ('invalid-catalogue-store
      (match context
-       ((path) (leave (_ "Invalid catalogue found at ~a.~%") path))))
+       ((path) (leave (G_ "Invalid catalogue found at ~a.~%") path))))
     ('next-catalogue-counter-maker
-     (leave (_ "A problem occured creating a new counter.")))
+     (leave (G_ "A problem occured creating a new counter.")))
     ('store-name
      (match context
        (('missing-discipline . (id))
-        (leave (_ "Discipline '~a' could not be loaded.  Is it faulty?~%")
+        (leave (G_ "Discipline '~a' could not be loaded.  Is it faulty?~%")
                id))))
-    (_ (leave (_ "An unknown problem identified by '~a' occurred.~%") id))))
+    (_ (leave (G_ "An unknown problem identified by '~a' occurred.~%") id))))
 
 (define* (emit-catalogue cat #:key (full? #t))
   "Emit a summary of the catalogue CAT, listing CAT's id and the id of each
@@ -524,7 +524,7 @@ PATH:    string pointing to the leaf currently being handled.
 STAT:    object as returned by (stat).
 JOURNEY: <journey> object summarizing the traversal.
 "
-  (warning (_ "We unexpectedly skipped a directory: ~a") path)
+  (warning (G_ "We unexpectedly skipped a directory: ~a") path)
   journey)
 
 (define (catalogue-error path stat errno journey)
@@ -539,7 +539,7 @@ JOURNEY: <journey> object summarizing the traversal.
 "
   (if (= errno 2)
       (throw 'unknown-catalogue '())
-      (warning (_ "Encountered error while accessing ~a: ~a.~%") path errno))
+      (warning (G_ "Encountered error while accessing ~a: ~a.~%") path errno))
   journey)
 
 (define* (catalogue-system-fold local-enter? local-down init dir

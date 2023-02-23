@@ -94,7 +94,7 @@ client or maker) you can run that command followed by the `--help' option."))
     (lambda _
       (setlocale LC_ALL ""))
     (lambda args
-      (warning (_ "failed to install locale: ~a~%")
+      (warning (G_ "failed to install locale: ~a~%")
                (strerror (system-error-errno args)))))
   (textdomain %gettext-domain%)         ; Setup gettext
   (ensure-user-dirs %log-dir% %socket-dir%) ; Create user dirs.

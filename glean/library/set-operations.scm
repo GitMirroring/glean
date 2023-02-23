@@ -120,13 +120,13 @@ identified by DAG."
        ;; As DAG was matched after crossing 0 generations, the first entry will
        ;; carry information how to upgrade from DAG to current version.
        ((0 . utree)
-        (inform (_ "We have a simple upgrade scenario.~%"))
+        (inform (G_ "We have a simple upgrade scenario.~%"))
         (make-upgrade-map set `((old ,dag) (new ,new-dag)) 0
                           (expand-ancestry-tree utree htree)))
        ;; Complicated: we have to cross several generations, and must build a
        ;; composite upgrade tree.
        ((generations . utree)
-        (insist (_ "We have not implemented multi-generation upgrades yet.~%"))
+        (insist (G_ "We have not implemented multi-generation upgrades yet.~%"))
         (throw 'glean-fixme-error "DERIVE-UPGRADE-MAP: not supported."))
        (otherwise
         (throw 'glean-logic-error

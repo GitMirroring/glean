@@ -443,7 +443,7 @@ that provide content for the library. These modules are then parsed using
                       (lambda (path stat result) result) ; up
                       (const #f)                         ; skip
                       (lambda (path stat errno result)   ; error
-                        (error (_ "cannot access `~a': ~a~%")
+                        (error (G_ "cannot access `~a': ~a~%")
                                path (strerror errno))
                         result)
                       '() catalogue-dir stat))

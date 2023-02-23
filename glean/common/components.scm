@@ -344,17 +344,17 @@ simply return result."
       (if (regexp-match? match)
           (let* ((ext-name (basename (match:prefix match)))
                  (mod-name (module-name path base-dir)))
-            (insist (_ "Found component ~s: [add]~%") ext-name)
+            (insist (G_ "Found component ~s: [add]~%") ext-name)
             (vhash-cons ext-name
                         (cons mod-name
                               (delay (module-ref (resolve-interface mod-name)
                                                  'component)))
                         result))
           (begin
-            (insist (_ "Found non-component ~s: [skip]~%") (basename path))
+            (insist (G_ "Found non-component ~s: [skip]~%") (basename path))
             result))))
 
-  (insist (_ "Scanning for ~s...~%") pattern)
+  (insist (G_ "Scanning for ~s...~%") pattern)
   (component-walk scan-dir ext-so-far leaf))
 
 (define (component-walk scan-dir ext-so-far leaf-proc)
@@ -366,7 +366,7 @@ leaf procedure in a file-system-fold starting at SCAN-DIR."
                     (lambda (path stat result) result) ; up
                     (const #f)                         ; skip
                     (lambda (path stat errno result)   ; error
-                      (caution (_ "cannot access `~a': ~a.~%")
+                      (caution (G_ "cannot access `~a': ~a.~%")
                                path (strerror errno))
                       result)
                     ext-so-far

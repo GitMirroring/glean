@@ -53,7 +53,7 @@ SERVER-DISPATCHER should be a procedure of one argument. That argument will
 normally be a request but has not been parsed yet."
   ;; Check for existing socket files
   (when (file-exists? socket-file)
-    (warning (_ "Encountered an existing socket.
+    (warning (G_ "Encountered an existing socket.
 Another instance of this Glean server might be running!
 
 Continue? (y/n)"))

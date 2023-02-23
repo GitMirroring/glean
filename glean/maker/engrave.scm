@@ -80,7 +80,7 @@
        (if print
            (with-output-to-port (current-output-port) (ancestry new old))
            (with-output-to-file (cdr filenames) (ancestry new old))))
-      (otherwise (report-error (_ "Engraving bombed! ~a.~%") otherwise)))))
+      (otherwise (report-error (G_ "Engraving bombed! ~a.~%") otherwise)))))
 
 (define (parse-input input)
   (match input
@@ -95,11 +95,11 @@
                                           file-name-separator-string
                                           %mkr-discipline%))
                     ((file-exists? total)))
-           (advice (_ "Engraving '~a'.~%") abs-input)
+           (advice (G_ "Engraving '~a'.~%") abs-input)
            (cons abs-input
                  (string-append abs-input file-name-separator-string
                                 %mkr-ancestry%)))
-         (leave (_ "~a is not a directory, does not exist or does not
+         (leave (G_ "~a is not a directory, does not exist or does not
 contain a file named '~a'.~%") input %mkr-discipline%)))
     (#t
      (or (and-let* ((abs-input (getcwd))
@@ -107,12 +107,12 @@ contain a file named '~a'.~%") input %mkr-discipline%)))
                                           file-name-separator-string
                                           %mkr-discipline%))
                     ((file-exists? total)))
-           (advice (_ "Engraving '~a'.~%")
+           (advice (G_ "Engraving '~a'.~%")
                    abs-input)
            (cons abs-input
                  (string-append abs-input file-name-separator-string
                                 %mkr-ancestry%)))
-         (report-error (_ "The current directory does not contain a file
+         (report-error (G_ "The current directory does not contain a file
 named '~a'.~%") %mkr-discipline%)))
     (_ (error "ENGRAVE -- Unexpected INPUT" input))))
 

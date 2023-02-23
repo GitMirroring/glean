@@ -65,7 +65,7 @@ discipline named NAME."
 (define* (emit-error id #:optional (context #f))
   (match id
     ('file-exists
-     (part-ways (_ "‘~a‘ already exists — not doing anything.
+     (part-ways (G_ "‘~a‘ already exists — not doing anything.
 Use `--force' if you want to overwrite it.\n") context))))
 
 

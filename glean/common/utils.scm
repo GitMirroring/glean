@@ -37,7 +37,7 @@
   #:use-module (srfi srfi-9)
   #:use-module (srfi srfi-26)
   #:export (
-            _
+            G_
             N_
             seq
             flatten
@@ -190,10 +190,10 @@ messages."
       (syntax-case x ()
         ((name (underscore fmt) args (... ...))
          (and (string? (syntax->datum #'fmt))
-              (free-identifier=? #'underscore #'_))
+              (free-identifier=? #'underscore #'G_))
          (with-syntax ((fmt*   (augmented-format-string #'fmt))
                        (prefix (datum->syntax x prefix)))
-           #'(format (glean-warning-port) (gettext fmt*)
+           #'(format (glean-warning-port) (gettext fmt* %gettext-domain%)
                      (program-name) (program-name) prefix
                      args (... ...))))
         ((name (N-underscore singular plural n) args (... ...))
@@ -204,7 +204,7 @@ messages."
                        (p      (augmented-format-string #'plural))
                        (prefix (datum->syntax x prefix)))
            #'(format (glean-warning-port)
-                     (ngettext s p n %gettext-domain)
+                     (ngettext s p n %gettext-domain%)
                      (program-name) (program-name) prefix
                      args (... ...))))))))
 
@@ -262,7 +262,7 @@ not log."
                   (apply format port msg)
                   (close-port port)))
               (lambda (key . args)
-                (leave (_ "logging failure: ~a.~%")
+                (leave (G_ "logging failure: ~a.~%")
                        (string-join (caddr args) " "))))
             (apply format port msg)))))
   (cond (verbose                       (logger (current-output-port)))
