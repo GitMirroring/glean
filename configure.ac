@@ -1,48 +1,38 @@
-#                                               -*- Autoconf -*-
-# Process this file with autoconf to produce a configure script.
+dnl -*- Autoconf -*-
 
-dnl Require at least autoconf version...
-AC_PREREQ([2.69])
-
-dnl      Official Name, Version, Bug-address, Tarball Name, Website
-AC_INIT([Glean],
+AC_INIT([glean],
         [0.1],
         [alex.sassmannshausen@gmail.com],
         [glean],
         [www.glean.eu])
-AC_CONFIG_AUX_DIR([build-aux])
 
-dnl Initiate automake, display all warnings
-AM_INIT_AUTOMAKE([-Wall])
-dnl Not sure about this one.
-AC_REVISION([$Revision: 0.1 $])
-dnl Verify glean exists in the directory
-dnl that autoconf was pointetd to.
-AC_CONFIG_SRCDIR([scripts/glean.in])
+AC_SUBST(HVERSION, "\"0.1\"")
+AC_SUBST(AUTHOR, "\"Alex Sassmannshausen\"")
+AC_SUBST(COPYRIGHT, "'(2014)")
+AC_SUBST(LICENSE, agpl3+)
+
+AC_CONFIG_SRCDIR(glean)
+AC_CONFIG_AUX_DIR([build-aux])
+AM_INIT_AUTOMAKE([1.12 gnu silent-rules subdir-objects color-tests parallel-tests -Woverride -Wno-portability])
+AM_SILENT_RULES([yes])
+
+AC_CONFIG_FILES([Makefile])
+AC_CONFIG_FILES([po/Makefile.in])
+AC_CONFIG_FILES([pre-inst-env], [chmod +x pre-inst-env])
+AC_CONFIG_FILES([test-env], [chmod +x test-env])
+AC_CONFIG_FILES([scripts/glean],[chmod +x scripts/glean])
+AC_CONFIG_FILES([glean/config.scm])
 
 AM_GNU_GETTEXT([external])
-AM_GNU_GETTEXT_VERSION([0.18.1])
 
-dnl Where to find guile modules.
-guilemoduledir="${datarootdir}/guile/site/2.0"
-AC_SUBST([guilemoduledir])
-
-dnl We require the pkg.m4 set of macros from pkg-config.
-dnl Make sure it's available.
-m4_pattern_forbid([PKG_CHECK_MODULES])
-dnl We must make sure guile.m4 exists, and error otherwise.
-m4_pattern_forbid([GUILE_CHECK])
-
-dnl Test installed Guile version.
-PKG_CHECK_MODULES([GUILE], [guile-2.0 >= 2.0.5])
-AC_PATH_PROG([GUILE], [guile])
-AC_PATH_PROG([GUILD], [guild])
+dnl Search for 'guile' and 'guild'.  This macro defines
+dnl 'GUILE_EFFECTIVE_VERSION'.
+GUILE_PKG([3.0 2.2 2.0])
+GUILE_PROGS
+GUILE_SITE_DIR
 if test "x$GUILD" = "x"; then
    AC_MSG_ERROR(['guild' binary not found; please check your guile-2.x installation.])
 fi
-
-dnl Make sure we have a full-fledged Guile.
-GUIX_ASSERT_GUILE_FEATURES([regex posix socket net-db threads])
 
 dnl Check whether Artanis is installed; install otherwise.
 dnl GLEAN_CHECK_ARTANIS
@@ -73,21 +63,11 @@ AC_MSG_RESULT([$LIBGCRYPT])
 AC_SUBST([LIBGCRYPT])
 AC_SUBST([LIBGCRYPT_PREFIX])
 
-GUIX_ASSERT_LIBGCRYPT_USABLE
 
-dnl Outro
-AC_CACHE_SAVE
-
-dnl Make these files from their *.ins
-dnl From Manual: "Automake uses these
-dnl to determine which files to create"
-AC_CONFIG_FILES([ po/Makefile.in
-  Makefile
-  glean/config.scm
-])
-
-AC_CONFIG_FILES([scripts/glean], [chmod +x scripts/glean])
-AC_CONFIG_FILES([pre-inst-env], [chmod +x pre-inst-env])
-AC_CONFIG_FILES([test-env],     [chmod +x test-env])
+dnl Installation directories for .scm and .go files.
+guilemoduledir="${datarootdir}/guile/site/$GUILE_EFFECTIVE_VERSION"
+guileobjectdir="${libdir}/guile/$GUILE_EFFECTIVE_VERSION/site-ccache"
+AC_SUBST([guilemoduledir])
+AC_SUBST([guileobjectdir])
 
 AC_OUTPUT
