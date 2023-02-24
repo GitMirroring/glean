@@ -41,3 +41,13 @@ test-driver
 aclocal.m4
 texinfo.tex
 *.go
+
+/po/*.mo
+/po/*.pot
+/po/*.gmo
+/po/*.insert-header
+/po/POTFILES
+/po/en@boldquot.*
+/po/en@quot.*
+/po/stamp-po
+/po/remove-potcdate.sed
